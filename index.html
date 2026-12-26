@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Hoop Duel</title>
+<meta name="description" content="One-on-one free throws. Send the link, play from any phone.">
+<meta name="theme-color" content="#07080c">
+<meta property="og:title" content="Hoop Duel">
+<meta property="og:description" content="You have been challenged to a free-throw duel. Tap to play.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23d8571c'/%3E%3Cpath d='M1 16h30M16 1v30M6 5c6 7 6 15 0 22M26 5c-6 7-6 15 0 22' stroke='%23160a05' stroke-width='1.6' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head>
+<body>
+<canvas id="view" aria-label="Basketball court"></canvas>
+
+<div id="hud" hidden>
+  <div id="bug">
+    <div class="side" id="s0"><b class="name"></b><span class="pips"></span><strong>0</strong></div>
+    <div class="side" id="s1"><b class="name"></b><span class="pips"></span><strong>0</strong></div>
+  </div>
+  <button id="quit" class="round" aria-label="Leave the match"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div id="clock"></div>
+  <div id="meter"><i class="good"></i><i class="fill"></i><i class="mark"></i></div>
+  <p id="hint" role="status"></p>
+  <div id="call" role="status"><b></b><span></span></div>
+  <div id="wipe"><b></b><span></span></div>
+</div>
+
+<main id="menu" hidden>
+  <section id="home">
+    <h1>Hoop<br>Duel</h1>
+    <p class="lead">Five shots each. Nerves decide.</p>
+    <button class="big" id="friend">Play a friend</button>
+    <button class="big plain" id="solo">Play the computer</button>
+    <form id="enter"><label for="code">Got a code?</label><input id="code" maxlength="7" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABC234"><button>Join</button></form>
+  </section>
+  <section id="invite" hidden>
+    <h2>Send this to your friend</h2>
+    <p>They open it on their own phone, on any network. The game starts by itself.</p>
+    <div id="qr" aria-label="QR code with the game link"></div>
+    <p class="code" id="mycode"></p>
+    <button class="big" id="share">Send the link</button>
+    <button class="big plain" id="copy">Copy the link</button>
+    <p class="note" id="line"></p>
+    <button class="text back">Back</button>
+  </section>
+  <section id="join" hidden>
+    <h2>You have been challenged</h2>
+    <p>Five shots each, taking turns. Most points wins.</p>
+    <button class="big" id="accept">Take the challenge</button>
+    <p class="note" id="joinline"></p>
+    <button class="text back">Not now</button>
+  </section>
+  <section id="end" hidden>
+    <h2 id="result"></h2>
+    <p class="final" id="final"></p>
+    <button class="big" id="again">Play again</button>
+    <p class="note" id="endline"></p>
+    <button class="text back">Leave</button>
+  </section>
+</main>
+
+<button id="sound" class="round" aria-label="Sound on or off" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4z"/><path class="on" d="M16 9q3 3 0 6M18.500 6.500q5.500 5.500 0 11"/><path class="off" d="M17 9.500l5 5M22 9.500l-5 5"/></svg></button>
+<div id="load"><b>Hoop Duel</b><i><u></u></i><span>Opening the arena</span></div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
